@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BaseD - Decentralized Stablecoin on Base</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --terracotta: #C85A3E;
+            --gold: #D4A574;
+            --deep-teal: #2D5F5D;
+            --cream: #F5E6D3;
+            --dark-brown: #3D2517;
+            --light-sand: #F9F5F0;
+            --accent-blue: #4A7C7E;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--dark-brown);
+            background-color: var(--light-sand);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Inca Pattern Background */
+        .inca-pattern {
+            position: absolute;
+            opacity: 0.03;
+            pointer-events: none;
+            width: 100%;
+            height: 100%;
+            background-image:
+                repeating-linear-gradient(45deg, var(--terracotta) 0px, transparent 2px, transparent 10px),
+                repeating-linear-gradient(-45deg, var(--gold) 0px, transparent 2px, transparent 10px);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(249, 245, 240, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--terracotta);
+            font-family: 'Space Grotesk', sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-symbol {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--terracotta), var(--gold));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--dark-brown);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--terracotta);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding-top: 80px;
+            background: linear-gradient(135deg, var(--cream) 0%, var(--light-sand) 100%);
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--terracotta), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+
+        .hero .tagline {
+            font-size: 1.5rem;
+            color: var(--deep-teal);
+            margin-bottom: 2rem;
+            font-weight: 500;
+        }
+
+        .hero .description {
+            font-size: 1.1rem;
+            color: var(--dark-brown);
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            line-height: 1.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--terracotta), #A34A36);
+            color: white;
+            box-shadow: 0 4px 20px rgba(200, 90, 62, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(200, 90, 62, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--cream);
+            color: var(--dark-brown);
+            border: 2px solid var(--gold);
+        }
+
+        .btn-secondary:hover {
+            background: var(--gold);
+            color: white;
+        }
+
+        /* Geometric Decoration */
+        .geometric-decoration {
+            position: absolute;
+            pointer-events: none;
+        }
+
+        .geo-1 {
+            top: 10%;
+            left: 5%;
+            width: 100px;
+            height: 100px;
+            border: 3px solid var(--gold);
+            border-left: none;
+            border-bottom: none;
+            opacity: 0.3;
+            transform: rotate(45deg);
+        }
+
+        .geo-2 {
+            bottom: 15%;
+            right: 8%;
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, transparent 50%, var(--terracotta) 50%);
+            opacity: 0.2;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 2rem;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            color: var(--dark-brown);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--terracotta), var(--gold));
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: var(--deep-teal);
+            max-width: 700px;
+            margin: 1.5rem auto 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            border-left: 4px solid var(--gold);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+            border-left-color: var(--terracotta);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--cream), var(--gold));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            color: var(--dark-brown);
+            margin-bottom: 1rem;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* Collateral Grid */
+        .collateral-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .collateral-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+        }
+
+        .collateral-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .collateral-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--terracotta);
+            margin-bottom: 0.5rem;
+        }
+
+        .collateral-ltv {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--deep-teal);
+            margin: 1rem 0;
+        }
+
+        .collateral-label {
+            font-size: 0.9rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: linear-gradient(135deg, var(--deep-teal), var(--accent-blue));
+            color: white;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* How It Works */
+        .steps {
+            display: grid;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .step {
+            display: flex;
+            gap: 2rem;
+            align-items: flex-start;
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .step-number {
+            min-width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--terracotta), var(--gold));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .step-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark-brown);
+        }
+
+        .step-content p {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-brown);
+            color: var(--cream);
+            padding: 3rem 2rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--gold);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .hero .tagline {
+                font-size: 1.2rem;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .step {
+                flex-direction: column;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Accent Patterns */
+        .accent-pattern {
+            width: 100%;
+            height: 8px;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--terracotta),
+                var(--terracotta) 10px,
+                var(--gold) 10px,
+                var(--gold) 20px,
+                var(--deep-teal) 20px,
+                var(--deep-teal) 30px
+            );
+        }
+    </style>
+</head>
+<body>
+    <div class="accent-pattern"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-symbol">B</div>
+                BaseD
+            </div>
+            <ul class="nav-links">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#collateral">Collateral</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="https://basedollar.org" target="_blank">Launch App</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="inca-pattern"></div>
+        <div class="geometric-decoration geo-1"></div>
+        <div class="geometric-decoration geo-2"></div>
+        <div class="hero-content">
+            <h1>BaseD</h1>
+            <p class="tagline">BOLD/Base Fork, Flying Ready</p>
+            <p class="description">
+                A next-generation stablecoin protocol on Base with maximized AERO synergy.
+                Leverage your LP tokens as collateral and earn yield while borrowing.
+            </p>
+            <div class="cta-buttons">
+                <a href="https://basedollar.org" class="btn btn-primary" target="_blank">Launch App</a>
+                <a href="#how-it-works" class="btn btn-secondary">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Core Features</h2>
+                <p>Built for the Base ecosystem with innovative DeFi mechanics</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🌾</div>
+                    <h3>AERO Synergy</h3>
+                    <p>Accept vAMM and sAMM LP tokens as collateral. LP tokens are staked for AERO yields while borrowers forfeit a percentage as interest.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Dual Branch System</h3>
+                    <p>Regular branch for ETH, wstETH, cbBTC with standard redemptions. Special LP branch with no redemptions and aggregated stability pool.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3>Optimized Yields</h3>
+                    <p>FsBaseD holders earn 10-20% of AERO collected plus liquidation gains. Protocol builds permanent liquidity through POL.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>High LTV Ratios</h3>
+                    <p>Up to 90.91% LTV on ETH, 87.5% on cbBTC/wstETH, 82.5% on sAMM LPs, and 70% on vAMM LPs for maximum capital efficiency.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🏛️</div>
+                    <h3>Decentralized Governance</h3>
+                    <p>GovToken holders earn 10% of all interest and AERO farmed, with voting power over collateral additions and AERO allocations.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Robust Liquidations</h3>
+                    <p>Innovative FsBaseD opt-in layer handles liquidations for LP collateral branches, ensuring system stability and depositor rewards.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Collateral Section -->
+    <section id="collateral" style="background: var(--cream);">
+        <div class="container">
+            <div class="section-header">
+                <h2>Supported Collateral</h2>
+                <p>Diverse collateral options for maximum flexibility</p>
+            </div>
+            <div class="collateral-grid">
+                <div class="collateral-item">
+                    <div class="collateral-name">wETH</div>
+                    <div class="collateral-ltv">90.91%</div>
+                    <div class="collateral-label">LTV</div>
+                </div>
+                <div class="collateral-item">
+                    <div class="collateral-name">cbBTC</div>
+                    <div class="collateral-ltv">87.5%</div>
+                    <div class="collateral-label">LTV</div>
+                </div>
+                <div class="collateral-item">
+                    <div class="collateral-name">wstETH</div>
+                    <div class="collateral-ltv">87.5%</div>
+                    <div class="collateral-label">LTV</div>
+                </div>
+                <div class="collateral-item">
+                    <div class="collateral-name">superOETHb</div>
+                    <div class="collateral-ltv">85%</div>
+                    <div class="collateral-label">LTV</div>
+                </div>
+                <div class="collateral-item">
+                    <div class="collateral-name">sAMM LPs</div>
+                    <div class="collateral-ltv">82.5%</div>
+                    <div class="collateral-label">LTV</div>
+                </div>
+                <div class="collateral-item">
+                    <div class="collateral-name">vAMM LPs</div>
+                    <div class="collateral-ltv">70%</div>
+                    <div class="collateral-label">LTV</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 style="color: white;">Protocol Ecosystem</h2>
+                <p style="color: var(--cream);">Building the future of decentralized stablecoins on Base</p>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">$3B+</div>
+                    <div class="stat-label">Total Market Cap on Base</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">$118M+</div>
+                    <div class="stat-label">LP Pools TVL</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">11</div>
+                    <div class="stat-label">Collateral Types</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">35%</div>
+                    <div class="stat-label">AERO Yield Share</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <h2>How It Works</h2>
+                <p>Simple steps to start leveraging your assets</p>
+            </div>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Choose Your Collateral</h3>
+                        <p>Select from basic collaterals (ETH, cbBTC, wstETH, superOETHb) or LP tokens (sAMM/vAMM) from Aerodrome. Each collateral type offers different LTV ratios optimized for safety and capital efficiency.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Deposit & Borrow</h3>
+                        <p>Deposit your collateral and borrow BaseD stablecoin. For LP tokens, your collateral continues earning AERO yields while securing your loan. Set your own interest rate for basic collaterals.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Earn with sBaseD</h3>
+                        <p>Deposit BaseD into the stability pool (sBaseD) to earn 80% of all interest collected. Opt into FsBaseD to also earn 10-20% of AERO yields and liquidation rewards.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Participate in Governance</h3>
+                        <p>Stake GovToken to earn 10% of protocol interest and AERO yields. Vote on new collateral additions and direct protocol-owned veAERO voting power to optimize yields.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section style="background: linear-gradient(135deg, var(--cream), var(--light-sand)); padding: 4rem 2rem;">
+        <div class="container" style="text-align: center;">
+            <h2 style="font-size: 2.5rem; margin-bottom: 1.5rem;">Ready to Get Started?</h2>
+            <p style="font-size: 1.2rem; color: var(--deep-teal); margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+                Join the BaseD ecosystem and unlock the full potential of your assets on Base.
+            </p>
+            <a href="https://basedollar.org" class="btn btn-primary" target="_blank" style="font-size: 1.1rem;">Launch App Now</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="logo" style="justify-content: center; margin-bottom: 2rem; color: var(--gold);">
+                <div class="logo-symbol">B</div>
+                BaseD
+            </div>
+            <div class="footer-links">
+                <a href="https://basedollar.org" target="_blank">App</a>
+                <a href="https://docs.basedollar.org" target="_blank">Docs</a>
+                <a href="https://twitter.com/basedollar" target="_blank">Twitter</a>
+                <a href="https://discord.gg/basedollar" target="_blank">Discord</a>
+                <a href="https://github.com/basedollar" target="_blank">GitHub</a>
+            </div>
+            <p style="opacity: 0.7; margin-top: 2rem;">
+                © 2025 BaseD. A BOLD/Base fork with maximized AERO synergy.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll animation for feature cards
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Animate elements on scroll
+        document.querySelectorAll('.feature-card, .step, .collateral-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Navbar background on scroll
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            const currentScroll = window.pageYOffset;
+
+            if (currentScroll > 100) {
+                nav.style.boxShadow = '0 2px 20px rgba(0,0,0,0.1)';
+            } else {
+                nav.style.boxShadow = 'none';
+            }
+
+            lastScroll = currentScroll;
+        });
+    </script>
+</body>
+</html>
