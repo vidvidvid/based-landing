@@ -40,13 +40,115 @@
         /* Inca Pattern Background */
         .inca-pattern {
             position: absolute;
-            opacity: 0.03;
+            opacity: 0.08;
             pointer-events: none;
             width: 100%;
             height: 100%;
             background-image:
                 repeating-linear-gradient(45deg, var(--terracotta) 0px, transparent 2px, transparent 10px),
                 repeating-linear-gradient(-45deg, var(--gold) 0px, transparent 2px, transparent 10px);
+        }
+
+        /* Inca Textile Pattern */
+        .textile-pattern {
+            position: absolute;
+            width: 100%;
+            height: 200px;
+            opacity: 0.15;
+            pointer-events: none;
+            background-image:
+                linear-gradient(90deg, var(--terracotta) 2px, transparent 2px),
+                linear-gradient(var(--gold) 2px, transparent 2px),
+                repeating-linear-gradient(45deg, transparent, transparent 20px, var(--deep-teal) 20px, var(--deep-teal) 22px);
+            background-size: 30px 30px, 30px 30px, 40px 40px;
+        }
+
+        /* Stepped Pyramid Pattern */
+        .stepped-pattern {
+            width: 100%;
+            height: 40px;
+            background-image:
+                linear-gradient(to right,
+                    transparent 0%, transparent 20%,
+                    var(--terracotta) 20%, var(--terracotta) 40%,
+                    transparent 40%, transparent 60%,
+                    var(--gold) 60%, var(--gold) 80%,
+                    transparent 80%, transparent 100%
+                ),
+                linear-gradient(to right,
+                    transparent 10%, transparent 30%,
+                    var(--deep-teal) 30%, var(--deep-teal) 50%,
+                    transparent 50%, transparent 70%,
+                    var(--terracotta) 70%, var(--terracotta) 90%,
+                    transparent 90%, transparent 100%
+                );
+            background-size: 100% 50%, 100% 50%;
+            background-position: 0 0, 0 100%;
+            background-repeat: no-repeat;
+            position: relative;
+            margin: 3rem 0;
+        }
+
+        /* Zigzag Border */
+        .zigzag-border {
+            height: 30px;
+            background:
+                linear-gradient(135deg, var(--terracotta) 25%, transparent 25%) -15px 0,
+                linear-gradient(225deg, var(--terracotta) 25%, transparent 25%) -15px 0,
+                linear-gradient(315deg, var(--terracotta) 25%, transparent 25%),
+                linear-gradient(45deg, var(--terracotta) 25%, transparent 25%);
+            background-size: 30px 30px;
+            background-color: var(--gold);
+            position: relative;
+        }
+
+        /* Chakana (Inca Cross) */
+        .chakana-decoration {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            opacity: 0.12;
+            pointer-events: none;
+        }
+
+        .chakana-1 {
+            top: 20%;
+            right: 10%;
+            background:
+                linear-gradient(var(--terracotta), var(--terracotta)),
+                linear-gradient(var(--terracotta), var(--terracotta)),
+                linear-gradient(var(--terracotta), var(--terracotta)),
+                linear-gradient(var(--terracotta), var(--terracotta));
+            background-size: 100% 20%, 20% 100%, 40% 40%, 60% 60%;
+            background-position: center 40%, 40% center, 30% 30%, 20% 20%;
+            background-repeat: no-repeat;
+        }
+
+        .chakana-2 {
+            bottom: 20%;
+            left: 8%;
+            background:
+                linear-gradient(var(--gold), var(--gold)),
+                linear-gradient(var(--gold), var(--gold)),
+                linear-gradient(var(--deep-teal), var(--deep-teal));
+            background-size: 100% 20%, 20% 100%, 40% 40%;
+            background-position: center 40%, 40% center, 30% 30%;
+            background-repeat: no-repeat;
+        }
+
+        /* Diamond Pattern */
+        .diamond-pattern {
+            width: 100%;
+            height: 60px;
+            background-image:
+                linear-gradient(135deg, var(--terracotta) 25%, transparent 25%),
+                linear-gradient(225deg, var(--terracotta) 25%, transparent 25%),
+                linear-gradient(45deg, var(--gold) 25%, transparent 25%),
+                linear-gradient(315deg, var(--gold) 25%, transparent 25%);
+            background-position: 30px 0, 30px 0, 0 0, 0 0;
+            background-size: 60px 60px;
+            background-repeat: repeat-x;
+            margin: 2rem 0;
         }
 
         /* Navigation */
@@ -203,24 +305,47 @@
         }
 
         .geo-1 {
-            top: 10%;
+            top: 15%;
             left: 5%;
-            width: 100px;
-            height: 100px;
-            border: 3px solid var(--gold);
-            border-left: none;
-            border-bottom: none;
-            opacity: 0.3;
-            transform: rotate(45deg);
+            width: 120px;
+            height: 120px;
+            background-image:
+                linear-gradient(to bottom, var(--terracotta) 30%, transparent 30%),
+                linear-gradient(to right, transparent 35%, var(--terracotta) 35%, var(--terracotta) 65%, transparent 65%),
+                linear-gradient(to bottom, transparent 30%, var(--terracotta) 30%, var(--terracotta) 60%, transparent 60%);
+            opacity: 0.25;
         }
 
         .geo-2 {
-            bottom: 15%;
+            bottom: 20%;
             right: 8%;
+            width: 100px;
+            height: 100px;
+            background:
+                conic-gradient(from 45deg, var(--terracotta) 90deg, var(--gold) 90deg 180deg, var(--deep-teal) 180deg 270deg, var(--terracotta) 270deg);
+            opacity: 0.3;
+            border-radius: 10px;
+        }
+
+        .geo-3 {
+            top: 50%;
+            left: 3%;
             width: 80px;
             height: 80px;
-            background: linear-gradient(135deg, transparent 50%, var(--terracotta) 50%);
+            background:
+                repeating-linear-gradient(45deg, var(--gold) 0px, var(--gold) 10px, transparent 10px, transparent 20px);
             opacity: 0.2;
+        }
+
+        .geo-4 {
+            top: 35%;
+            right: 5%;
+            width: 90px;
+            height: 90px;
+            background:
+                linear-gradient(135deg, var(--deep-teal) 50%, transparent 50%),
+                linear-gradient(225deg, var(--gold) 50%, transparent 50%);
+            opacity: 0.25;
         }
 
         /* Section Styles */
@@ -277,15 +402,32 @@
             background: white;
             padding: 2.5rem;
             border-radius: 16px;
-            border-left: 4px solid var(--gold);
+            border-left: 6px solid var(--gold);
+            border-bottom: 3px solid var(--terracotta);
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
             transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 60px;
+            height: 60px;
+            background:
+                linear-gradient(135deg, transparent 50%, var(--cream) 50%),
+                linear-gradient(225deg, transparent 50%, var(--gold) 50%);
+            opacity: 0.3;
         }
 
         .feature-card:hover {
             transform: translateY(-5px);
             box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
             border-left-color: var(--terracotta);
+            border-bottom-color: var(--deep-teal);
         }
 
         .feature-icon {
@@ -325,6 +467,25 @@
             text-align: center;
             box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
             transition: all 0.3s;
+            position: relative;
+            border-top: 4px solid var(--gold);
+            overflow: hidden;
+        }
+
+        .collateral-item::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--terracotta),
+                var(--terracotta) 8px,
+                var(--gold) 8px,
+                var(--gold) 16px
+            );
         }
 
         .collateral-item:hover {
@@ -525,8 +686,13 @@
     <!-- Hero Section -->
     <section class="hero">
         <div class="inca-pattern"></div>
+        <div class="textile-pattern" style="top: 0;"></div>
+        <div class="textile-pattern" style="bottom: 0;"></div>
         <div class="geometric-decoration geo-1"></div>
         <div class="geometric-decoration geo-2"></div>
+        <div class="geometric-decoration geo-3"></div>
+        <div class="geometric-decoration geo-4"></div>
+        <div class="chakana-decoration chakana-1"></div>
         <div class="hero-content">
             <h1>BaseD</h1>
             <p class="tagline">BOLD/Base Fork, Flying Ready</p>
@@ -541,9 +707,12 @@
         </div>
     </section>
 
+    <div class="zigzag-border"></div>
+
     <!-- Features Section -->
     <section id="features">
         <div class="container">
+            <div class="stepped-pattern"></div>
             <div class="section-header">
                 <h2>Core Features</h2>
                 <p>Built for the Base ecosystem with innovative DeFi mechanics</p>
@@ -583,8 +752,11 @@
         </div>
     </section>
 
+    <div class="diamond-pattern"></div>
+
     <!-- Collateral Section -->
-    <section id="collateral" style="background: var(--cream);">
+    <section id="collateral" style="background: var(--cream); position: relative;">
+        <div class="chakana-decoration chakana-2"></div>
         <div class="container">
             <div class="section-header">
                 <h2>Supported Collateral</h2>
@@ -625,9 +797,12 @@
         </div>
     </section>
 
+    <div class="zigzag-border" style="transform: scaleY(-1);"></div>
+
     <!-- Stats Section -->
-    <section class="stats-section">
-        <div class="container">
+    <section class="stats-section" style="position: relative; overflow: hidden;">
+        <div class="inca-pattern"></div>
+        <div class="container" style="position: relative; z-index: 1;">
             <div class="section-header">
                 <h2 style="color: white;">Protocol Ecosystem</h2>
                 <p style="color: var(--cream);">Building the future of decentralized stablecoins on Base</p>
@@ -653,8 +828,12 @@
         </div>
     </section>
 
+    <div class="stepped-pattern"></div>
+
     <!-- How It Works -->
-    <section id="how-it-works">
+    <section id="how-it-works" style="position: relative;">
+        <div class="geometric-decoration geo-1" style="top: 10%; left: auto; right: 5%;"></div>
+        <div class="geometric-decoration geo-2" style="bottom: 10%; right: auto; left: 5%;"></div>
         <div class="container">
             <div class="section-header">
                 <h2>How It Works</h2>
@@ -693,9 +872,12 @@
         </div>
     </section>
 
+    <div class="diamond-pattern"></div>
+
     <!-- CTA Section -->
-    <section style="background: linear-gradient(135deg, var(--cream), var(--light-sand)); padding: 4rem 2rem;">
-        <div class="container" style="text-align: center;">
+    <section style="background: linear-gradient(135deg, var(--cream), var(--light-sand)); padding: 4rem 2rem; position: relative; overflow: hidden;">
+        <div class="textile-pattern" style="top: 50%; transform: translateY(-50%);"></div>
+        <div class="container" style="text-align: center; position: relative; z-index: 1;">
             <h2 style="font-size: 2.5rem; margin-bottom: 1.5rem;">Ready to Get Started?</h2>
             <p style="font-size: 1.2rem; color: var(--deep-teal); margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">
                 Join the BaseD ecosystem and unlock the full potential of your assets on Base.
@@ -704,8 +886,11 @@
         </div>
     </section>
 
+    <div class="zigzag-border"></div>
+
     <!-- Footer -->
-    <footer>
+    <footer style="position: relative;">
+        <div class="stepped-pattern" style="position: absolute; top: 2rem; left: 0; opacity: 0.1;"></div>
         <div class="footer-content">
             <div class="logo" style="justify-content: center; margin-bottom: 2rem; color: var(--gold);">
                 <div class="logo-symbol">B</div>
